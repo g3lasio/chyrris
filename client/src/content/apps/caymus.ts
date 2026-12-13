@@ -38,6 +38,18 @@ export const caymusContent: AppContent = {
         "Sign-in by phone number with a code sent by SMS. No password to choose or lose.",
         "iPhone and iPad, on iOS 13.0 or later.",
       ],
+      stats: [
+        { value: "5", label: "Units: wine gal, gal, L, hL, barrels" },
+        { value: "$75.49/yr", label: "Published subscription" },
+        { value: "EN · ES", label: "Bilingual" },
+      ],
+      audience: "Winemakers, cellar managers, and wine industry professionals.",
+      meaning:
+        "A niche tool born inside Napa Valley wine country: one real cellar problem, solved precisely, sold by subscription.",
+      story: [
+        { date: "Jan 27, 2026", text: "Published on the App Store." },
+        { date: "May 10, 2026", text: "Version 1.0.7, the current release." },
+      ],
     },
     es: {
       tagline:
@@ -59,6 +71,18 @@ export const caymusContent: AppContent = {
         "Completa en español y en inglés, con cambio de idioma en cualquier momento.",
         "Ingreso con número de teléfono y un código que llega por SMS. Sin contraseña que elegir ni que perder.",
         "iPhone y iPad, con iOS 13.0 o posterior.",
+      ],
+      stats: [
+        { value: "5", label: "Unidades: gal de vino, gal, L, hL, barricas" },
+        { value: "$75.49/año", label: "Suscripción publicada" },
+        { value: "EN · ES", label: "Bilingüe" },
+      ],
+      audience: "Enólogos, gerentes de bodega y profesionales de la industria del vino.",
+      meaning:
+        "Una herramienta de nicho nacida dentro del país del vino de Napa Valley: un problema real de bodega, resuelto con precisión, vendido por suscripción.",
+      story: [
+        { date: "27 ene 2026", text: "Publicada en App Store." },
+        { date: "10 may 2026", text: "Versión 1.0.7, la versión actual." },
       ],
     },
   },

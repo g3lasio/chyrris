@@ -25,14 +25,24 @@ export function ProductCard({ product }: { product: Product }) {
         {/* Imagen real del producto. Las tarjetas del portafolio no mostraban
             ninguna: un catálogo sin imágenes hace ver productos reales como si
             fueran fichas de relleno. */}
-        {productImages[product.key] && (
+        {productImages[product.key] ? (
           <AppImage
             productKey={product.key}
             alt=""
             displaySize={56}
             className="h-14 w-14 shrink-0 rounded-lg border border-line object-cover"
           />
-        )}
+        ) : product.iconPath ? (
+          <img
+            src={product.iconPath}
+            alt=""
+            width={56}
+            height={56}
+            loading="lazy"
+            decoding="async"
+            className="h-14 w-14 shrink-0 rounded-lg border border-line object-cover"
+          />
+        ) : null}
         <div className="min-w-0">
           <h3 className="text-lg font-semibold text-text">{product.name}</h3>
           <p className="mt-1 text-xs uppercase tracking-[0.12em] text-text-faint">

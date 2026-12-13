@@ -36,6 +36,13 @@ export const pageImporters: Record<string, PageImporter> = {
   "/caymus-tanks/privacy": () => import("./pages/CaymusTanksPrivacy"),
   "/caymus-tanks/support": () => import("./pages/CaymusTanksSupport"),
   "/caymus-tanks/subscribe": () => import("./pages/CaymusTanksSubscribe"),
+
+  "/leadprime": () => import("./pages/LeadPrime"),
+  "/learning-tree": () => import("./pages/LearningTree"),
+  "/licenseprime": () => import("./pages/LicensePrime"),
+  "/mervin-ai": () => import("./pages/MervinAI"),
+  "/owl-fenc": () => import("./pages/OwlFenc"),
+  "/groundpilot": () => import("./pages/GroundPilot"),
 };
 
 export const notFoundImporter: PageImporter = () => import("./pages/not-found");

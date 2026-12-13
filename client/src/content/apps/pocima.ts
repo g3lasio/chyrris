@@ -37,6 +37,15 @@ export const pocimaContent: AppContent = {
         "The reference is stored on the device and can be consulted offline.",
         "Entirely in Spanish, on iPhone and iPad.",
       ],
+      stats: [
+        { value: "693", label: "Medicinal plants" },
+        { value: "482", label: "Conditions" },
+        { value: "Free", label: "On the App Store" },
+      ],
+      audience: "Spanish-speaking readers interested in natural medicine and traditional remedies.",
+      meaning:
+        "Chyrris preserves knowledge in both directions: an ancestral language in Tzotzil Bible, and ancestral plant knowledge here.",
+      story: [{ date: "Jan 27, 2026", text: "Published on the App Store, v1.0." }],
     },
     es: {
       tagline:
@@ -59,6 +68,15 @@ export const pocimaContent: AppContent = {
         "La referencia queda guardada en el dispositivo y se consulta sin conexión.",
         "Todo en español, en iPhone y iPad.",
       ],
+      stats: [
+        { value: "693", label: "Plantas medicinales" },
+        { value: "482", label: "Padecimientos" },
+        { value: "Gratis", label: "En App Store" },
+      ],
+      audience: "Lectores hispanohablantes interesados en la medicina natural y los remedios tradicionales.",
+      meaning:
+        "Chyrris preserva el conocimiento en las dos direcciones: una lengua ancestral en Tzotzil Bible, y el conocimiento ancestral de las plantas aquí.",
+      story: [{ date: "27 ene 2026", text: "Publicada en App Store, v1.0." }],
     },
   },
 

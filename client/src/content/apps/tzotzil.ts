@@ -42,6 +42,23 @@ export const tzotzilContent: AppContent = {
         "Full offline reading. Only Nevin requires a connection.",
         "Published on the web at https://bible.chyrris.com and as applications for iOS and Android.",
       ],
+      stats: [
+        { value: "66", label: "Books" },
+        { value: "31,105", label: "Verses in Tzotzil" },
+        { value: "100%", label: "Works offline" },
+      ],
+      audience:
+        "Tzotzil communities who want Scripture in their native language, pastors and church leaders, Bible students, and families.",
+      meaning:
+        "This is the house's faith and language-preservation product: technology in service of a living Mayan language and the communities who speak it.",
+      story: [
+        { date: "Jan 19, 2026", text: "First published on the App Store." },
+        { date: "Jun 21, 2026", text: "Version 7.1.1 published." },
+        {
+          date: "Dec 2026",
+          text: "MAYORDOMO, the 365-day 2027 devotional, integrated into the app.",
+        },
+      ],
     },
     es: {
       tagline: "La Biblia en tzotzil y en español, en web, iOS y Android.",
@@ -59,6 +76,23 @@ export const tzotzilContent: AppContent = {
         "Marcadores, notas y favoritos, todo guardado en el dispositivo.",
         "Lectura completa sin conexión. Sólo Nevin necesita internet.",
         "Publicada en la web en https://bible.chyrris.com y como aplicación para iOS y Android.",
+      ],
+      stats: [
+        { value: "66", label: "Libros" },
+        { value: "31,105", label: "Versículos en tzotzil" },
+        { value: "100%", label: "Funciona sin conexión" },
+      ],
+      audience:
+        "Comunidades tzotziles que quieren la Escritura en su lengua materna, pastores y líderes de iglesia, estudiantes de la Biblia y familias.",
+      meaning:
+        "Es el producto de fe y preservación lingüística de la casa: tecnología al servicio de una lengua maya viva y de las comunidades que la hablan.",
+      story: [
+        { date: "19 ene 2026", text: "Primera publicación en App Store." },
+        { date: "21 jun 2026", text: "Versión 7.1.1 publicada." },
+        {
+          date: "Dic 2026",
+          text: "MAYORDOMO, el devocional 2027 de 365 días, integrado en la app.",
+        },
       ],
     },
   },

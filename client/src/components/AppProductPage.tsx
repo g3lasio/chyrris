@@ -32,7 +32,7 @@ export function AppProductPage({
       <section className="border-b border-line bg-surface">
         <div className="container-site py-14 md:py-20">
           <div className="flex flex-col gap-7 md:flex-row md:items-start md:gap-10">
-            {productImages[productKey] && (
+            {productImages[productKey] ? (
               <div className="shrink-0">
                 <AppImage
                   productKey={productKey}
@@ -42,7 +42,19 @@ export function AppProductPage({
                   className="h-28 w-28 rounded-xl border border-line object-cover"
                 />
               </div>
-            )}
+            ) : product.iconPath ? (
+              <div className="shrink-0">
+                <img
+                  src={product.iconPath}
+                  alt=""
+                  width={112}
+                  height={112}
+                  loading="eager"
+                  decoding="async"
+                  className="h-28 w-28 rounded-xl border border-line object-cover"
+                />
+              </div>
+            ) : null}
 
             <div>
               <p className="eyebrow">{product.category[locale]}</p>
@@ -82,6 +94,17 @@ export function AppProductPage({
       </section>
 
       <div className="container-site py-12 md:py-16">
+        {overview.stats && overview.stats.length > 0 && (
+          <dl className="mb-12 grid gap-4 sm:grid-cols-3">
+            {overview.stats.map((s) => (
+              <div key={s.label} className="card p-5 text-center">
+                <dt className="order-2 mt-1 block text-sm text-text-muted">{s.label}</dt>
+                <dd className="text-3xl font-semibold tracking-tight text-accent">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-7">
             <div className="prose-site">
@@ -130,6 +153,68 @@ export function AppProductPage({
             )}
           </div>
         </div>
+
+        {product.shots && product.shots.length > 0 && (
+          <section className="mt-14">
+            <h2 className="text-2xl font-semibold tracking-tight text-text">
+              {locale === "es" ? "Capturas" : "Screenshots"}
+            </h2>
+            <div className="mt-6 flex flex-wrap gap-4">
+              {product.shots.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className={
+                    product.wideShots
+                      ? "w-full max-w-xl rounded-xl border border-line object-cover"
+                      : "h-[420px] w-auto max-w-full rounded-xl border border-line object-cover"
+                  }
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {(overview.audience || overview.meaning) && (
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
+            {overview.audience && (
+              <div className="card p-6">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-text-faint">
+                  {locale === "es" ? "Para quién es" : "Who it is for"}
+                </h2>
+                <p className="mt-4 text-[15px] leading-relaxed text-text-muted">{overview.audience}</p>
+              </div>
+            )}
+            {overview.meaning && (
+              <div className="card p-6">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-text-faint">
+                  {locale === "es" ? "Qué significa" : "What it means"}
+                </h2>
+                <p className="mt-4 text-[15px] leading-relaxed text-text-muted">{overview.meaning}</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {overview.story && overview.story.length > 0 && (
+          <section className="mt-14">
+            <h2 className="text-2xl font-semibold tracking-tight text-text">
+              {locale === "es" ? "La historia" : "The story"}
+            </h2>
+            <div className="card mt-6 p-6">
+              <ul className="space-y-3 text-[15px] leading-relaxed text-text-muted">
+                {overview.story.map((item) => (
+                  <li key={`${item.date}-${item.text}`}>
+                    <strong className="font-semibold text-text">{item.date}</strong> — {item.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
       </div>
     </Layout>
   );

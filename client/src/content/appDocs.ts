@@ -37,6 +37,14 @@ export interface AppOverview {
   /** Puntos concretos de lo que hace. */
   highlightsHeading: string;
   highlights: string[];
+  /** Banda de cifras de la ficha (valor + etiqueta), si el producto las tiene. */
+  stats?: Array<{ value: string; label: string }>;
+  /** Para quién es el producto. */
+  audience?: string;
+  /** Qué significa el producto dentro de Chyrris. */
+  meaning?: string;
+  /** Hitos fechados de la historia del producto. */
+  story?: Array<{ date: string; text: string }>;
 }
 
 export interface AppContent {

@@ -40,7 +40,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Producto principal, destacado — no una tarjeta más entre seis. */}
+      {/* Producto principal, destacado — no una tarjeta más del portafolio. */}
       <section className="section border-b border-line bg-surface" id="leadprime">
         <div className="container-site">
           <Reveal>

@@ -9,6 +9,10 @@
  * Los enlaces de tienda se resuelven desde `storeLinks` para que agregarlos sea
  * editar una sola línea (o definir una variable de entorno en el build) sin
  * tocar la interfaz.
+ *
+ * El portafolio real: 9 productos/negocios — 7 de software (LeadPrime, Tzotzil
+ * Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje,
+ * Mervin AI) y 2 negocios en operación (Owl Fenc, GroundPilot).
  */
 
 export type Locale = "en" | "es";
@@ -37,19 +41,19 @@ export interface Product {
   links: ProductLink[];
   /** Ruta interna del sitio con la ficha del producto, si existe. */
   page?: string;
+  /** Icono servido desde /public (para productos sin derivados en AppImage). */
+  iconPath?: string;
+  /** Capturas reales servidas desde /public, para la galería de la ficha. */
+  shots?: string[];
+  /** Las capturas son horizontales (fotos/sitios) y se muestran a ancho completo. */
+  wideShots?: boolean;
 }
 
 /**
  * Enlaces a las tiendas. Se pueden inyectar en build time con variables de
  * entorno (VITE_STORE_<KEY>_IOS / _ANDROID) para no versionar cambios de URL.
- *
- * Estado de los enlaces al construir esta versión:
- *
- *   pocima-salvaje / ios  VERIFICADO. apps.apple.com/us/app/pocima-salvaje/
- *                         id6758255586, desarrollador Gelasio Sanchez Gomez.
- *   el resto             PENDIENTE DE DATO. No estaban en el repositorio ni en
- *                         su historial, y las tiendas no eran alcanzables desde
- *                         el entorno de build para buscarlos.
+ * Los valores escritos abajo son los verificados en las fichas públicas de
+ * cada tienda; una variable de entorno, si existe, tiene prioridad.
  *
  * Un slot vacío hace que el botón de esa tienda NO se renderice: el producto
  * sigue publicado y descrito, pero sin un enlace inventado que llevaría a un
@@ -66,9 +70,30 @@ const env = (key: string): string => {
 };
 
 export const storeLinks: Record<string, { ios: string; android: string }> = {
-  leadprime: { ios: env("VITE_STORE_LEADPRIME_IOS"), android: env("VITE_STORE_LEADPRIME_ANDROID") },
-  "tzotzil-bible": { ios: env("VITE_STORE_TZOTZIL_IOS"), android: env("VITE_STORE_TZOTZIL_ANDROID") },
-  "caymus-tanks": { ios: env("VITE_STORE_CAYMUS_IOS"), android: env("VITE_STORE_CAYMUS_ANDROID") },
+  leadprime: {
+    ios: env("VITE_STORE_LEADPRIME_IOS") || "https://apps.apple.com/us/app/leadprime/id6758175502",
+    android:
+      env("VITE_STORE_LEADPRIME_ANDROID") ||
+      "https://play.google.com/store/apps/details?id=com.leadprime.app",
+  },
+  "tzotzil-bible": {
+    ios: env("VITE_STORE_TZOTZIL_IOS") || "https://apps.apple.com/us/app/tzotzil-bible/id6740210615",
+    android:
+      env("VITE_STORE_TZOTZIL_ANDROID") ||
+      "https://play.google.com/store/apps/details?id=com.chyrris.tzotzilbible",
+  },
+  "caymus-tanks": {
+    ios:
+      env("VITE_STORE_CAYMUS_IOS") ||
+      "https://apps.apple.com/us/app/caymus-tank-calculator/id6757967555",
+    android: env("VITE_STORE_CAYMUS_ANDROID"),
+  },
+  "learning-tree": {
+    ios:
+      env("VITE_STORE_LEARNING_TREE_IOS") ||
+      "https://apps.apple.com/us/app/learning-tree-family/id6827246848",
+    android: env("VITE_STORE_LEARNING_TREE_ANDROID"),
+  },
   "pocima-salvaje": {
     ios: env("VITE_STORE_POCIMA_IOS") || "https://apps.apple.com/us/app/pocima-salvaje/id6758255586",
     android: env("VITE_STORE_POCIMA_ANDROID"),
@@ -89,27 +114,38 @@ function storeEntries(key: string): ProductLink[] {
 }
 
 const openLabel: Record<Locale, string> = { en: "Open app", es: "Abrir aplicación" };
+const openWebAppLabel: Record<Locale, string> = { en: "Open web app", es: "Abrir app web" };
 const visitLabel: Record<Locale, string> = { en: "Visit site", es: "Visitar sitio" };
 const detailsLabel: Record<Locale, string> = { en: "Details", es: "Ficha" };
+const docsLabel: Record<Locale, string> = { en: "Documentation", es: "Documentación" };
+const familyWebAppLabel: Record<Locale, string> = { en: "Family web app", es: "App web de familias" };
 
 export const products: Product[] = [
   {
     key: "leadprime",
     name: "LeadPrime",
     featured: true,
-    category: { en: "Business platform for contractors", es: "Plataforma de negocio para contratistas" },
+    category: { en: "Principal product · Contractors", es: "Producto principal · Contratistas" },
     summary: {
-      en: "LeadPrime is the company's principal product: a business platform and CRM built for contractors, with the KEEN AI agent working the pipeline alongside the team.",
-      es: "LeadPrime es el producto principal de la compañía: una plataforma de negocio y CRM para contratistas, con el agente de IA KEEN operando el pipeline junto al equipo.",
+      en: "The business platform and CRM built for contractors: leads, estimates, contracts, payments and client communication in one system — in English and Spanish.",
+      es: "La plataforma de negocio y CRM hecha para contratistas: prospectos, estimados, contratos, pagos y comunicación con clientes en un solo sistema — en inglés y español.",
     },
     detail: {
-      en: "Leads, estimates, contracts, payments and client communication in one system, with KEEN — the LeadPrime AI agent — handling follow-up, segmentation and campaign work. Sold and supported at leadprimecrm.chyrris.com.",
-      es: "Prospectos, estimados, contratos, pagos y comunicación con clientes en un solo sistema, con KEEN —el agente de IA de LeadPrime— encargado de seguimiento, segmentación y campañas. Se vende y se atiende en leadprimecrm.chyrris.com.",
+      en: "LeadPrime runs the whole contracting business in one place: leads, estimates, contracts, payments and client communication. Its AI agent works the pipeline alongside the team — following up, segmenting audiences and running campaigns. Sold and supported at leadprimecrm.chyrris.com.",
+      es: "LeadPrime opera todo el negocio de contratación en un solo lugar: prospectos, estimados, contratos, pagos y comunicación con clientes. Su agente de IA trabaja el pipeline junto al equipo: seguimiento, segmentación de audiencias y campañas. Se vende y se atiende en leadprimecrm.chyrris.com.",
     },
-    platforms: ["web", "ios"],
+    platforms: ["web", "ios", "android"],
+    page: "/leadprime",
+    iconPath: "/products/leadprime/icon-appstore-1024.jpg",
+    shots: [
+      "/products/leadprime/screenshot-appstore-1.jpg",
+      "/products/leadprime/screenshot-appstore-2.jpg",
+      "/products/leadprime/screenshot-appstore-3.jpg",
+    ],
     links: [
       { kind: "web", href: "https://leadprimecrm.chyrris.com", label: openLabel, external: true },
       ...storeEntries("leadprime"),
+      { kind: "page", href: "/leadprime", label: detailsLabel, external: false },
     ],
   },
   {
@@ -117,8 +153,8 @@ export const products: Product[] = [
     name: "Tzotzil Bible",
     category: { en: "Language preservation", es: "Preservación lingüística" },
     summary: {
-      en: "The Bible in Tzotzil, published on the web, iOS and Android.",
-      es: "La Biblia en tzotzil, publicada en web, iOS y Android.",
+      en: "The Bible in Tzotzil, published on the web, iOS and Android. The complete Tzotzil text — 66 books, 31,105 verses — and it works fully offline.",
+      es: "La Biblia en tzotzil, publicada en web, iOS y Android. El texto tzotzil completo — 66 libros, 31,105 versículos — y funciona totalmente sin conexión.",
     },
     detail: {
       en: "A bilingual Spanish/Tzotzil Bible that puts the text in the hands of Tzotzil-speaking communities on whichever device they already have.",
@@ -126,10 +162,77 @@ export const products: Product[] = [
     },
     platforms: ["web", "ios", "android"],
     page: "/tzotzil-bible",
+    shots: [
+      "/products/tzotzil-bible/screenshot-appstore-1.jpg",
+      "/products/tzotzil-bible/screenshot-appstore-2.jpg",
+      "/products/tzotzil-bible/screenshot-appstore-3.jpg",
+    ],
     links: [
       { kind: "web", href: "https://bible.chyrris.com", label: openLabel, external: true },
       ...storeEntries("tzotzil-bible"),
       { kind: "page", href: "/tzotzil-bible", label: detailsLabel, external: false },
+    ],
+  },
+  {
+    key: "learning-tree",
+    name: "Learning Tree",
+    category: { en: "Family app · Powered by LeadPrime", es: "App de familias · Powered by LeadPrime" },
+    summary: {
+      en: "The family app of Learning Tree Family Childcare in Turlock, CA: check-in, daily summaries, the photo of the day and enrollment — no paper, no missed notes.",
+      es: "La app de familias de Learning Tree Family Childcare en Turlock, CA: registro de entrada, resúmenes diarios, la foto del día e inscripción — sin papel, sin notas perdidas.",
+    },
+    detail: {
+      en: "Parents get one-tap check-in and check-out, a daily summary (meals, nap, activities, teacher's note), the photo of the day, school notices and their enrollment packet in order. The childcare's own panel lives inside LeadPrime; the family app is its parent-facing face.",
+      es: "Los padres tienen registro de entrada y salida con un toque, un resumen diario (comidas, siesta, actividades, nota de la maestra), la foto del día, avisos de la escuela y su paquete de inscripción en orden. El panel del childcare vive dentro de LeadPrime; la app de familias es su cara hacia los padres.",
+    },
+    platforms: ["web", "ios"],
+    page: "/learning-tree",
+    iconPath: "/products/learning-tree/icon-appstore-1024.jpg",
+    shots: [
+      "/products/learning-tree/screenshot-appstore-1.jpg",
+      "/products/learning-tree/screenshot-appstore-2.jpg",
+      "/products/learning-tree/screenshot-appstore-3.jpg",
+    ],
+    links: [
+      { kind: "web", href: "https://edulearningtree.com", label: visitLabel, external: true },
+      {
+        kind: "web",
+        href: "https://leadprime.chyrris.com/learning-tree-familia",
+        label: familyWebAppLabel,
+        external: true,
+      },
+      ...storeEntries("learning-tree"),
+      { kind: "page", href: "/learning-tree", label: detailsLabel, external: false },
+    ],
+  },
+  {
+    key: "licenseprime",
+    name: "LicensePrime",
+    category: { en: "Contractor licensing exam prep · Web app", es: "Preparación para el examen de licencia · App web" },
+    summary: {
+      en: "LicensePrime takes a working contractor from “I sent my CSLB application” to “I hold my license”: 12-minute lessons, spaced-repetition practice, timed simulacros and a coach, in Spanish.",
+      es: "LicensePrime lleva al contratista en activo de «ya envié mi solicitud al CSLB» a «ya tengo mi licencia»: lecciones de 12 minutos, práctica con repetición espaciada, simulacros cronometrados y un coach, en español.",
+    },
+    detail: {
+      en: "A web app that prepares contractors for their CSLB licensing exam, starting with C-13 Fencing plus Law & Business. The app is in Spanish; the trade questions are in English, as on the real exam, with the Spanish next to them. At graduation it hands the contractor to LeadPrime.",
+      es: "Una app web que prepara a los contratistas para su examen de licencia del CSLB, empezando con C-13 Fencing más Ley y Negocios. La app está en español; las preguntas del oficio están en inglés, como en el examen real, con el español al lado. Al graduarse, entrega al contratista a LeadPrime.",
+    },
+    platforms: ["web"],
+    page: "/licenseprime",
+    iconPath: "/products/licenseprime/icon-1024.png",
+    shots: [
+      "/products/licenseprime/screenshot-e2e-01-welcome.png",
+      "/products/licenseprime/screenshot-e2e-10-lesson.png",
+      "/products/licenseprime/screenshot-e2e-16-simulacro.png",
+    ],
+    links: [
+      {
+        kind: "web",
+        href: "https://licence.chyrris.com",
+        label: openWebAppLabel,
+        external: true,
+      },
+      { kind: "page", href: "/licenseprime", label: detailsLabel, external: false },
     ],
   },
   {
@@ -146,6 +249,11 @@ export const products: Product[] = [
     },
     platforms: ["ios"],
     page: "/caymus-tanks",
+    shots: [
+      "/products/caymus-tanks/screenshot-1.jpg",
+      "/products/caymus-tanks/screenshot-2.jpg",
+      "/products/caymus-tanks/screenshot-3.jpg",
+    ],
     links: [
       ...storeEntries("caymus-tanks"),
       { kind: "page", href: "/caymus-tanks", label: detailsLabel, external: false },
@@ -156,8 +264,8 @@ export const products: Product[] = [
     name: "Pócima Salvaje",
     category: { en: "Natural medicine", es: "Medicina natural" },
     summary: {
-      en: "Published iOS application on medicinal plants and traditional remedies.",
-      es: "Aplicación publicada en iOS sobre plantas medicinales y remedios tradicionales.",
+      en: "A Spanish-language reference of medicinal plants and traditional remedies — 693 plants and 482 conditions, free on iOS.",
+      es: "Una referencia en español de plantas medicinales y remedios tradicionales — 693 plantas y 482 padecimientos, gratis en iOS.",
     },
     detail: {
       en: "A reference on medicinal plants and traditional remedies with an assistant that answers questions about preparation and properties.",
@@ -165,6 +273,11 @@ export const products: Product[] = [
     },
     platforms: ["ios"],
     page: "/pocima-salvaje",
+    shots: [
+      "/products/pocima-salvaje/screenshot-1.jpg",
+      "/products/pocima-salvaje/screenshot-2.jpg",
+      "/products/pocima-salvaje/screenshot-3.jpg",
+    ],
     links: [
       ...storeEntries("pocima-salvaje"),
       { kind: "page", href: "/pocima-salvaje", label: detailsLabel, external: false },
@@ -175,47 +288,73 @@ export const products: Product[] = [
     name: "Mervin AI",
     category: { en: "Construction estimating", es: "Estimación para construcción" },
     summary: {
-      en: "Estimating tool for construction work, in operation at app.owlfenc.com.",
-      es: "Herramienta de estimación para construcción, en operación en app.owlfenc.com.",
+      en: "Estimating tool for construction work, in operation at app.owlfenc.com: AI estimates, contracts with e-signature, permits and invoicing.",
+      es: "Herramienta de estimación para construcción, en operación en app.owlfenc.com: estimados con IA, contratos con firma electrónica, permisos y facturación.",
     },
     detail: {
-      en: "Turns project scope into priced estimates and material takeoffs for contractors.",
-      es: "Convierte el alcance de un proyecto en estimados con precios y listas de materiales para contratistas.",
+      en: "Mervin AI creates estimates with AI assistance and a finished PDF, turns the approved estimate into a legal contract with electronic signature, and manages clients, property verification, permit advice, invoicing and payments.",
+      es: "Mervin AI crea estimados con asistencia de IA y un PDF terminado, convierte el estimado aprobado en un contrato legal con firma electrónica, y gestiona clientes, verificación de propiedad, asesoría de permisos, facturación y pagos.",
     },
     platforms: ["web"],
-    links: [{ kind: "web", href: "https://app.owlfenc.com", label: openLabel, external: true }],
+    page: "/mervin-ai",
+    iconPath: "/products/mervin-ai/owl-icon.png",
+    shots: [],
+    links: [
+      { kind: "web", href: "https://app.owlfenc.com", label: openLabel, external: true },
+      { kind: "web", href: "https://mervin.chyrris.com", label: docsLabel, external: true },
+      { kind: "page", href: "/mervin-ai", label: detailsLabel, external: false },
+    ],
   },
   {
     key: "owl-fenc",
     name: "Owl Fenc",
-    category: { en: "Fencing contractor", es: "Negocio de cercas" },
+    category: { en: "Fencing contractor · Operating business", es: "Negocio de cercas · Negocio en operación" },
     summary: {
-      en: "Fencing business operating at owlfenc.com.",
-      es: "Negocio de cercas en operación en owlfenc.com.",
+      en: "Fencing business operating at owlfenc.com: wood and ornamental metal fence installation in Fairfield, Vacaville and Napa.",
+      es: "Negocio de cercas en operación en owlfenc.com: instalación de cercas de madera y de metal ornamental en Fairfield, Vacaville y Napa.",
     },
     detail: {
-      en: "A working fencing contractor, and the field operation that Mervin AI and LeadPrime were built against.",
-      es: "Un negocio de cercas en operación, y la operación de campo contra la que se construyeron Mervin AI y LeadPrime.",
+      en: "Owl Fenc installs and replaces wood fences and ornamental metal fences — also chain-link, vinyl and decking — for homeowners across Fairfield, Vacaville, Napa and nearby Solano and Contra Costa communities. Every estimate is in person, free, and itemized in writing.",
+      es: "Owl Fenc instala y reemplaza cercas de madera y de metal ornamental — también chain-link, vinil y decking — para propietarios en Fairfield, Vacaville, Napa y comunidades cercanas de Solano y Contra Costa. Todo estimado es presencial, gratuito y detallado por escrito.",
     },
     platforms: ["web"],
-    links: [{ kind: "web", href: "https://owlfenc.com", label: visitLabel, external: true }],
+    page: "/owl-fenc",
+    iconPath: "/products/owl-fenc/favicon.png",
+    shots: [
+      "/products/owl-fenc/hero_family_wood_privacy_fence.webp",
+      "/products/owl-fenc/cedar_horizontal_privacy_fence.webp",
+      "/products/owl-fenc/modern_horizontal_privacy_fence.webp",
+    ],
+    wideShots: true,
+    links: [
+      { kind: "web", href: "https://owlfenc.com", label: visitLabel, external: true },
+      { kind: "page", href: "/owl-fenc", label: detailsLabel, external: false },
+    ],
   },
   {
-    key: "andy-ai",
-    name: "Andy AI",
-    category: { en: "Separate business", es: "Negocio separado" },
+    key: "groundpilot",
+    name: "GroundPilot",
+    category: { en: "Ground work · Operating business", es: "Trabajo de suelo · Negocio en operación" },
     summary: {
-      en: "A separate business in operation.",
-      es: "Un negocio separado, en operación.",
+      en: "Concrete breaking & post hole drilling in Fairfield, CA — skid-steer work for contractors and homeowners, powered by LeadPrime.",
+      es: "Demolición de concreto y perforación de hoyos para postes en Fairfield, CA — trabajo con skid steer para contratistas y propietarios, powered by LeadPrime.",
     },
     detail: {
-      en: "Operated independently of the LeadPrime product line.",
-      es: "Opera de forma independiente de la línea de producto de LeadPrime.",
+      en: "GroundPilot does two things with a skid steer, hydraulic breaker and auger: concrete breaking and post hole drilling, across Fairfield, Suisun City, Vacaville and the surrounding area. Its leads land in LeadPrime, where its agent Kate answers and books.",
+      es: "GroundPilot hace dos cosas con un skid steer, martillo hidráulico y barrena: demolición de concreto y perforación de hoyos para postes, en Fairfield, Suisun City, Vacaville y la zona. Sus prospectos llegan a LeadPrime, donde su agente Kate responde y agenda.",
     },
-    platforms: [],
-    // Sin enlace: el negocio se describe como lo que es, en operación. Nunca con
-    // candado ni "próximamente". Cuando llegue la URL se agrega aquí.
-    links: [],
+    platforms: ["web"],
+    page: "/groundpilot",
+    iconPath: "/products/groundpilot/icon-512.png",
+    shots: [
+      "/products/groundpilot/hero-concrete-breaking-1200.webp",
+      "/products/groundpilot/post-hole-drilling-1200.webp",
+    ],
+    wideShots: true,
+    links: [
+      { kind: "web", href: "https://groundpilott.com", label: visitLabel, external: true },
+      { kind: "page", href: "/groundpilot", label: detailsLabel, external: false },
+    ],
   },
 ];
 

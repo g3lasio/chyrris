@@ -67,8 +67,8 @@ export const routes: RouteDef[] = [
       es: `Portafolio — ${titleSuffix}`,
     },
     description: {
-      en: "The applications and businesses Chyrris Technologies LLC builds and operates: LeadPrime, Tzotzil Bible, Caymus Tank Calculator, Pócima Salvaje, Mervin AI and Owl Fenc.",
-      es: "Las aplicaciones y negocios que Chyrris Technologies LLC construye y opera: LeadPrime, Tzotzil Bible, Caymus Tank Calculator, Pócima Salvaje, Mervin AI y Owl Fenc.",
+      en: "The applications and businesses Chyrris Technologies LLC builds and operates: LeadPrime, Tzotzil Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje, Mervin AI, Owl Fenc and GroundPilot.",
+      es: "Las aplicaciones y negocios que Chyrris Technologies LLC construye y opera: LeadPrime, Tzotzil Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje, Mervin AI, Owl Fenc y GroundPilot.",
     },
   },
   {
@@ -212,6 +212,72 @@ export const routes: RouteDef[] = [
       es: "Soporte y ayuda con la suscripción de Caymus Tank Calculator.",
     },
   },
+  // ── LeadPrime ────────────────────────────────────────────────────────────
+  {
+    path: "/leadprime",
+    priority: 0.9,
+    title: { en: `LeadPrime — ${titleSuffix}`, es: `LeadPrime — ${titleSuffix}` },
+    description: {
+      en: "LeadPrime, the business platform and CRM built for contractors: leads, estimates, contracts, payments and client communication in one system, in English and Spanish.",
+      es: "LeadPrime, la plataforma de negocio y CRM hecha para contratistas: prospectos, estimados, contratos, pagos y comunicación con clientes en un solo sistema, en inglés y español.",
+    },
+  },
+
+  // ── Learning Tree ────────────────────────────────────────────────────────
+  {
+    path: "/learning-tree",
+    priority: 0.7,
+    title: { en: `Learning Tree — ${titleSuffix}`, es: `Learning Tree — ${titleSuffix}` },
+    description: {
+      en: "Learning Tree, the family app of Learning Tree Family Childcare in Turlock, CA, powered by LeadPrime: check-in, daily summaries, the photo of the day and enrollment.",
+      es: "Learning Tree, la app de familias de Learning Tree Family Childcare en Turlock, CA, powered by LeadPrime: registro de entrada, resúmenes diarios, la foto del día e inscripción.",
+    },
+  },
+
+  // ── LicensePrime ─────────────────────────────────────────────────────────
+  {
+    path: "/licenseprime",
+    priority: 0.7,
+    title: { en: `LicensePrime — ${titleSuffix}`, es: `LicensePrime — ${titleSuffix}` },
+    description: {
+      en: "LicensePrime, the web app that takes a working contractor from “I sent my CSLB application” to “I hold my license”: 12-minute lessons, spaced-repetition practice and timed simulacros, in Spanish.",
+      es: "LicensePrime, la app web que lleva al contratista de «ya envié mi solicitud al CSLB» a «ya tengo mi licencia»: lecciones de 12 minutos, práctica con repetición espaciada y simulacros cronometrados, en español.",
+    },
+  },
+
+  // ── Mervin AI ────────────────────────────────────────────────────────────
+  {
+    path: "/mervin-ai",
+    priority: 0.7,
+    title: { en: `Mervin AI — ${titleSuffix}`, es: `Mervin AI — ${titleSuffix}` },
+    description: {
+      en: "Mervin AI, estimating tool for construction work, in operation at app.owlfenc.com: AI estimates, contracts with e-signature, permits and invoicing.",
+      es: "Mervin AI, herramienta de estimación para construcción, en operación en app.owlfenc.com: estimados con IA, contratos con firma electrónica, permisos y facturación.",
+    },
+  },
+
+  // ── Owl Fenc ─────────────────────────────────────────────────────────────
+  {
+    path: "/owl-fenc",
+    priority: 0.7,
+    title: { en: `Owl Fenc — ${titleSuffix}`, es: `Owl Fenc — ${titleSuffix}` },
+    description: {
+      en: "Owl Fenc, fencing business operating at owlfenc.com: wood and ornamental metal fence installation in Fairfield, Vacaville and Napa.",
+      es: "Owl Fenc, negocio de cercas en operación en owlfenc.com: instalación de cercas de madera y de metal ornamental en Fairfield, Vacaville y Napa.",
+    },
+  },
+
+  // ── GroundPilot ──────────────────────────────────────────────────────────
+  {
+    path: "/groundpilot",
+    priority: 0.7,
+    title: { en: `GroundPilot — ${titleSuffix}`, es: `GroundPilot — ${titleSuffix}` },
+    description: {
+      en: "GroundPilot: concrete breaking & post hole drilling in Fairfield, CA — skid-steer work for contractors and homeowners, powered by LeadPrime.",
+      es: "GroundPilot: demolición de concreto y perforación de hoyos para postes en Fairfield, CA — trabajo con skid steer para contratistas y propietarios, powered by LeadPrime.",
+    },
+  },
+
   {
     path: "/caymus-tanks/subscribe",
     priority: 0.3,
