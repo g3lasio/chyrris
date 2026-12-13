@@ -43,14 +43,20 @@ export function PageHeader({
   lede?: string;
 }) {
   return (
-    <div className="border-b border-line bg-surface">
-      <div className="container-site py-14 md:py-20">
+    <div
+      className="relative overflow-hidden border-b border-line"
+      style={{
+        background:
+          "radial-gradient(60rem 22rem at 85% -30%, hsl(var(--accent) / 0.13), transparent 60%), linear-gradient(180deg, hsl(var(--surface)) 0%, hsl(var(--ink)) 100%)",
+      }}
+    >
+      <div className="container-site py-16 md:py-24">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-text md:text-4xl">
+        <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-text md:text-5xl">
           {title}
         </h1>
         {lede && (
-          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-text-muted">{lede}</p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-muted">{lede}</p>
         )}
       </div>
     </div>

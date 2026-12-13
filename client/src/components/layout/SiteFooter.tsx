@@ -45,22 +45,45 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="border-t border-line bg-surface" data-testid="site-footer">
-      <div className="container-site py-14">
-        <div className="grid gap-10 md:grid-cols-12">
+    <footer
+      className="relative border-t border-line"
+      style={{
+        background:
+          "linear-gradient(180deg, hsl(var(--surface)) 0%, hsl(var(--ink-deep)) 100%)",
+      }}
+      data-testid="site-footer"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, hsl(var(--accent) / 0.55), hsl(var(--accent-2) / 0.55), transparent)",
+        }}
+      />
+      <div className="container-site py-16 md:py-20">
+        <div className="grid gap-12 md:grid-cols-12">
           {/* Identidad */}
           <div className="md:col-span-5">
-            <img
-              src={logoMark}
-              srcSet={`${logoMark} 1x, ${logoMark2x} 2x`}
-              alt=""
-              width={40}
-              height={40}
-              loading="lazy"
-              className="h-10 w-10 rounded-lg object-cover"
-            />
-            <p className="mt-4 text-[15px] font-semibold text-text">{company.legalName}</p>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-text-muted">
+            <div className="flex items-center gap-3.5">
+              <img
+                src={logoMark}
+                srcSet={`${logoMark} 1x, ${logoMark2x} 2x`}
+                alt=""
+                width={52}
+                height={52}
+                loading="lazy"
+                className="h-[52px] w-[52px] rounded-xl object-cover shadow-raised ring-1 ring-line-strong/50"
+              />
+              <p className="font-display text-xl font-bold leading-tight tracking-tight text-text">
+                Chyrris
+                <span className="block text-sm font-medium tracking-normal text-text-muted">
+                  Technologies
+                </span>
+              </p>
+            </div>
+            <p className="mt-5 text-[15px] font-semibold text-text">{company.legalName}</p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-muted">
               {t.footer.tagline}
             </p>
             <dl className="mt-5 space-y-1.5 text-sm">
@@ -188,10 +211,11 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-12 border-t border-line pt-6 text-sm text-text-faint">
+        <div className="mt-14 flex flex-col gap-2 border-t border-line pt-7 text-sm text-text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {company.legalName}. {t.footer.rights}
           </p>
+          <p className="text-xs tracking-wide">{locationLabel}</p>
         </div>
       </div>
     </footer>

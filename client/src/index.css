@@ -5,6 +5,67 @@
  */
 @import "../../design-system/tokens.css";
 
+/*
+ * Tipografía auto-hospedada (woff2 en /fonts, cero peticiones a Google Fonts).
+ * Archivo = titulares display; Inter = texto e interfaz. font-display: swap.
+ */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -68,6 +129,7 @@
 
   h1, h2, h3, h4 {
     @apply text-text;
+    font-family: var(--font-display);
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -91,11 +153,12 @@
 @layer components {
   /* Ritmo vertical único. Sustituye los huecos muertos de 230-250px. */
   .section {
-    @apply py-16 md:py-24;
+    @apply py-20 md:py-28;
   }
 
   .container-site {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+    @apply mx-auto w-full px-5 sm:px-8;
+    max-width: var(--container-site);
   }
 
   .container-prose {
@@ -103,11 +166,48 @@
   }
 
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-accent/70;
   }
 
+  /* Superficie con relieve real: degradado sutil, luz superior y sombra suave. */
   .card {
-    @apply rounded-lg border border-line bg-surface;
+    @apply rounded-xl border border-line shadow-card;
+    background-image: linear-gradient(180deg, hsl(var(--surface-raised) / 0.55), hsl(var(--surface)) 55%);
+    background-color: hsl(var(--surface));
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white shadow-accent transition-all duration-200 hover:-translate-y-px;
+    background-image: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-2)));
+  }
+  .btn-primary:hover {
+    filter: brightness(1.1);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-white/[0.03] px-6 py-3 text-sm font-semibold text-text backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-accent/60 hover:bg-white/[0.06];
+  }
+
+  .btn-chip {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white/[0.02] px-3.5 py-2 text-xs font-medium text-text-muted transition-all duration-200 hover:border-accent/60 hover:text-text;
+  }
+
+  /* Marco elegante para imágenes y screenshots reales. */
+  .frame {
+    @apply overflow-hidden rounded-2xl border border-line-strong/60 shadow-frame;
+    background: hsl(var(--surface));
+  }
+
+  .display-hero {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 800;
   }
 
   .link-underline {

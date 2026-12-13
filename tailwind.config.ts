@@ -9,13 +9,30 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        xl: "var(--radius-lg)",
+        "2xl": "var(--radius-xl)",
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)"],
+        display: ["var(--font-display)"],
+      },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        raised: "var(--shadow-raised)",
+        frame: "var(--shadow-frame)",
+        accent: "var(--shadow-accent)",
+        glow: "var(--glow-accent)",
       },
       colors: {
         // Tokens del sistema de diseño único (ver client/src/index.css).
-        ink: "hsl(var(--ink))",
+        ink: {
+          DEFAULT: "hsl(var(--ink))",
+          deep: "hsl(var(--ink-deep))",
+        },
         surface: {
           DEFAULT: "hsl(var(--surface))",
           raised: "hsl(var(--surface-raised))",
+          high: "hsl(var(--surface-high))",
         },
         line: {
           DEFAULT: "hsl(var(--line))",
@@ -53,6 +70,7 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
           hover: "hsl(var(--accent-hover))",
+          2: "hsl(var(--accent-2))",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",

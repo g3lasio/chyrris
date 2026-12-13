@@ -48,7 +48,7 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [location]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/80 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:text-white"
@@ -56,7 +56,7 @@ export function SiteHeader() {
         {t.nav.skipToContent}
       </a>
 
-      <div className="container-site flex h-16 items-center justify-between gap-4">
+      <div className="container-site flex h-[4.5rem] items-center justify-between gap-4">
         {/*
           El isotipo va como imagen y el wordmark como texto vivo.
           Se probó el lockup completo aquí: trae su propio fondo degradado
@@ -76,13 +76,13 @@ export function SiteHeader() {
             src={logoMark}
             srcSet={`${logoMark} 1x, ${logoMark2x} 2x`}
             alt=""
-            width={32}
-            height={32}
+            width={38}
+            height={38}
             fetchPriority="high"
-            className="h-8 w-8 rounded object-cover"
+            className="h-[38px] w-[38px] rounded-[10px] object-cover shadow-card ring-1 ring-line-strong/50"
           />
-          <span className="text-[15px] font-semibold tracking-tight text-text">
-            Chyrris <span className="font-normal text-text-muted">Technologies</span>
+          <span className="font-display text-[17px] font-bold tracking-tight text-text">
+            Chyrris <span className="font-medium text-text-muted">Technologies</span>
           </span>
         </Link>
 
@@ -93,8 +93,10 @@ export function SiteHeader() {
               <Link
                 key={item.path}
                 href={item.path}
-                className={`rounded px-3 py-2 text-sm transition-colors ${
-                  active ? "text-text" : "text-text-muted hover:text-text"
+                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-white/[0.06] text-text shadow-[inset_0_0_0_1px_hsl(var(--line))]"
+                    : "text-text-muted hover:bg-white/[0.04] hover:text-text"
                 }`}
                 aria-current={active ? "page" : undefined}
                 data-testid={`nav-${item.key}`}
@@ -105,7 +107,7 @@ export function SiteHeader() {
           })}
           <a
             href="https://leadprimecrm.chyrris.com"
-            className="ml-2 rounded bg-accent px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            className="btn-primary ml-3 px-4 py-2 text-sm"
             data-testid="nav-leadprime"
           >
             {t.nav.leadprime}
@@ -158,7 +160,7 @@ export function SiteHeader() {
             ))}
             <a
               href="https://leadprimecrm.chyrris.com"
-              className="mt-2 rounded bg-accent px-4 py-3 text-center text-[15px] font-medium text-white"
+              className="btn-primary mt-2 px-4 py-3 text-center text-[15px]"
             >
               {t.nav.leadprime}
             </a>

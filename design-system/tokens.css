@@ -14,11 +14,13 @@
   /* ── Surfaces ───────────────────────────────────────────────────────────
      Four steps, dark to light. Anything beyond these four is a smell: it means
      a component is inventing depth instead of using elevation. */
-  --ink: 210 25% 6%;             /* page background                        */
-  --surface: 213 22% 10%;        /* alternating section, footer            */
-  --surface-raised: 214 21% 14%; /* hover state, popovers                  */
-  --line: 214 20% 20%;           /* default border                         */
-  --line-strong: 214 22% 28%;    /* input border, interactive border       */
+  --ink: 214 42% 7%;             /* page background — deep ink blue        */
+  --ink-deep: 216 48% 4%;        /* hero gradient floor                    */
+  --surface: 214 34% 10%;        /* alternating section, footer            */
+  --surface-raised: 213 30% 14%; /* hover state, popovers                  */
+  --surface-high: 212 28% 18%;   /* top edge of a raised surface           */
+  --line: 213 26% 20%;           /* default border                         */
+  --line-strong: 213 28% 30%;    /* input border, interactive border       */
 
   /* ── Text ───────────────────────────────────────────────────────────────
      Three steps only. `faint` is for labels and metadata, never for body
@@ -30,25 +32,28 @@
   /* ── Accent ─────────────────────────────────────────────────────────────
      Taken from the brand mark. Exactly one accent: the previous site ran cyan,
      gold, red, purple and teal at once and read as five different companies. */
-  --accent: 214 76% 53%;
-  --accent-hover: 214 80% 63%;
-  --accent-contrast: 0 0% 100%;  /* text on --accent      ~4.7:1            */
+  --accent: 202 100% 50%;        /* brand blue #009FFE                      */
+  --accent-2: 201 100% 50%;      /* brand blue #00A7FE                      */
+  --accent-hover: 202 100% 60%;
+  --accent-contrast: 0 0% 100%;  /* text on --accent                        */
 
-  --focus: 214 90% 66%;
+  --focus: 202 100% 66%;
 
   /* ── Radius ─────────────────────────────────────────────────────────────
      One base value. Cards and inputs share it; only the pill is different. */
-  --radius: 0.5rem;
-  --radius-sm: 0.25rem;
-  --radius-lg: 0.75rem;
+  --radius: 0.75rem;
+  --radius-sm: 0.375rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
   --radius-pill: 9999px;
 
   /* ── Type scale ─────────────────────────────────────────────────────────
      System stack: zero network requests, zero render-blocking, zero font
      swap. On a contractor's phone on site that matters more than a typeface.
      Ratio ~1.25, with the display sizes set for a fluid jump at md. */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
   --text-xs: 0.75rem;    /* 12px — eyebrow, metadata      */
@@ -60,6 +65,7 @@
   --text-3xl: 1.875rem;  /* 30px — h2 desktop, h1 mobile  */
   --text-4xl: 2.25rem;   /* 36px — h1                     */
   --text-6xl: 3.75rem;   /* 60px — hero, desktop only     */
+  --text-display: clamp(2.75rem, 6.5vw, 5.25rem); /* hero display headline */
 
   --leading-tight: 1.1;
   --leading-snug: 1.35;
@@ -84,7 +90,7 @@
   --space-16: 4rem;   /* section padding, mobile  */
   --space-24: 6rem;   /* section padding, desktop */
 
-  --container-site: 72rem;   /* 1152px — standard page width */
+  --container-site: 80rem;   /* 1280px — standard page width */
   --container-prose: 48rem;  /*  768px — long-form reading   */
 
   /* ── Elevation ──────────────────────────────────────────────────────────
@@ -93,4 +99,10 @@
      genuinely float above the page. */
   --shadow-overlay: 0 16px 40px -12px rgb(0 0 0 / 0.6);
   --shadow-none: none;
+  /* Premium depth: layered soft shadows + a top highlight on raised surfaces. */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -12px rgb(0 0 0 / 0.55);
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.65);
+  --shadow-frame: 0 30px 80px -24px rgb(0 0 0 / 0.8), 0 12px 28px -12px rgb(0 0 0 / 0.6);
+  --shadow-accent: 0 10px 30px -8px hsl(202 100% 50% / 0.45);
+  --glow-accent: 0 0 90px -18px hsl(202 100% 50% / 0.5);
 }
