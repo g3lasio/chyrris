@@ -67,8 +67,8 @@ export const routes: RouteDef[] = [
       es: `Portafolio — ${titleSuffix}`,
     },
     description: {
-      en: "The applications and businesses Chyrris Technologies LLC builds and operates: LeadPrime, Tzotzil Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje, Mervin AI, Owl Fenc and GroundPilot.",
-      es: "Las aplicaciones y negocios que Chyrris Technologies LLC construye y opera: LeadPrime, Tzotzil Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje, Mervin AI, Owl Fenc y GroundPilot.",
+      en: "The applications and businesses Chyrris Technologies LLC builds and operates: LeadPrime, Tzotzil Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje, Owl Fenc and GroundPilot.",
+      es: "Las aplicaciones y negocios que Chyrris Technologies LLC construye y opera: LeadPrime, Tzotzil Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje, Owl Fenc y GroundPilot.",
     },
   },
   {
@@ -242,17 +242,6 @@ export const routes: RouteDef[] = [
     description: {
       en: "LicensePrime, the web app that takes a working contractor from “I sent my CSLB application” to “I hold my license”: 12-minute lessons, spaced-repetition practice and timed simulacros, in Spanish.",
       es: "LicensePrime, la app web que lleva al contratista de «ya envié mi solicitud al CSLB» a «ya tengo mi licencia»: lecciones de 12 minutos, práctica con repetición espaciada y simulacros cronometrados, en español.",
-    },
-  },
-
-  // ── Mervin AI ────────────────────────────────────────────────────────────
-  {
-    path: "/mervin-ai",
-    priority: 0.7,
-    title: { en: `Mervin AI — ${titleSuffix}`, es: `Mervin AI — ${titleSuffix}` },
-    description: {
-      en: "Mervin AI, estimating tool for construction work, in operation at app.owlfenc.com: AI estimates, contracts with e-signature, permits and invoicing.",
-      es: "Mervin AI, herramienta de estimación para construcción, en operación en app.owlfenc.com: estimados con IA, contratos con firma electrónica, permisos y facturación.",
     },
   },
 

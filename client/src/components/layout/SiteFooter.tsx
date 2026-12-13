@@ -17,7 +17,6 @@ import { products } from "@shared/site/portfolio";
 const SIBLING_PROPERTIES = [
   { label: "LeadPrime", href: "https://leadprimecrm.chyrris.com" },
   { label: "Tzotzil Bible", href: "https://bible.chyrris.com" },
-  { label: "Mervin AI", href: "https://app.owlfenc.com" },
   { label: "Owl Fenc", href: "https://owlfenc.com" },
 ];
 

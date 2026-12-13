@@ -31,7 +31,7 @@ export const groundpilotContent: { overview: Record<Locale, AppOverview> } = {
       audience:
         "Contractors and homeowners around Fairfield who need concrete broken or post holes drilled — fast, without buying the machine.",
       meaning:
-        "GroundPilot is Mervin Sanchez's business — the next generation of the family building its own company on Chyrris technology, allied with Owl Fenc on fence work.",
+        "GroundPilot is the next generation of the family building its own company on Chyrris technology, allied with Owl Fenc on fence work.",
       story: [
         {
           date: "Oct 11, 2026",
@@ -64,7 +64,7 @@ export const groundpilotContent: { overview: Record<Locale, AppOverview> } = {
       audience:
         "Contratistas y propietarios de la zona de Fairfield que necesitan romper concreto o perforar hoyos para postes — rápido, sin comprar la máquina.",
       meaning:
-        "GroundPilot es el negocio de Mervin Sanchez — la siguiente generación de la familia construyendo su propia compañía sobre la tecnología de Chyrris, aliado con Owl Fenc en el trabajo de cercas.",
+        "GroundPilot es el negocio de la siguiente generación de la familia, construyendo su propia compañía sobre la tecnología de Chyrris, aliado con Owl Fenc en el trabajo de cercas.",
       story: [
         {
           date: "11 oct 2026",

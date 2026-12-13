@@ -30,7 +30,7 @@ export const owlfencContent: { overview: Record<Locale, AppOverview> } = {
       audience:
         "Homeowners in Fairfield, Vacaville, Napa and surrounding communities who need a fence installed or replaced.",
       meaning:
-        "Owl Fenc is the original operating business of the group: the real field work that pays, and the proving ground for the software — its app is Mervin AI and its office runs on LeadPrime.",
+        "Owl Fenc is the original operating business of the group: the real field work that pays, and the proving ground for the software — its office runs on LeadPrime.",
       story: [
         { date: "Jun 20, 2025", text: "OWL FENC LLC is formed in Fairfield, California." },
         { date: "Oct 11, 2026", text: "Real job photography published across owlfenc.com." },
@@ -61,7 +61,7 @@ export const owlfencContent: { overview: Record<Locale, AppOverview> } = {
       audience:
         "Propietarios de vivienda en Fairfield, Vacaville, Napa y comunidades cercanas que necesitan instalar o reemplazar una cerca.",
       meaning:
-        "Owl Fenc es el negocio operativo original del grupo: el trabajo de campo real que paga, y el banco de pruebas del software — su app es Mervin AI y su oficina corre sobre LeadPrime.",
+        "Owl Fenc es el negocio operativo original del grupo: el trabajo de campo real que paga, y el banco de pruebas del software — su oficina corre sobre LeadPrime.",
       story: [
         { date: "20 jun 2025", text: "Se forma OWL FENC LLC en Fairfield, California." },
         { date: "11 oct 2026", text: "Fotografía real de trabajos publicada en todo owlfenc.com." },

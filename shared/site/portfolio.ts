@@ -10,9 +10,9 @@
  * editar una sola línea (o definir una variable de entorno en el build) sin
  * tocar la interfaz.
  *
- * El portafolio real: 9 productos/negocios — 7 de software (LeadPrime, Tzotzil
- * Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje,
- * Mervin AI) y 2 negocios en operación (Owl Fenc, GroundPilot).
+ * El portafolio real: 8 productos/negocios — 6 de software (LeadPrime, Tzotzil
+ * Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje)
+ * y 2 negocios en operación (Owl Fenc, GroundPilot).
  */
 
 export type Locale = "en" | "es";
@@ -98,7 +98,6 @@ export const storeLinks: Record<string, { ios: string; android: string }> = {
     ios: env("VITE_STORE_POCIMA_IOS") || "https://apps.apple.com/us/app/pocima-salvaje/id6758255586",
     android: env("VITE_STORE_POCIMA_ANDROID"),
   },
-  "mervin-ai": { ios: env("VITE_STORE_MERVIN_IOS"), android: env("VITE_STORE_MERVIN_ANDROID") },
 };
 
 const appStoreLabel: Record<Locale, string> = { en: "App Store", es: "App Store" };
@@ -281,28 +280,6 @@ export const products: Product[] = [
     links: [
       ...storeEntries("pocima-salvaje"),
       { kind: "page", href: "/pocima-salvaje", label: detailsLabel, external: false },
-    ],
-  },
-  {
-    key: "mervin-ai",
-    name: "Mervin AI",
-    category: { en: "Construction estimating", es: "Estimación para construcción" },
-    summary: {
-      en: "Estimating tool for construction work, in operation at app.owlfenc.com: AI estimates, contracts with e-signature, permits and invoicing.",
-      es: "Herramienta de estimación para construcción, en operación en app.owlfenc.com: estimados con IA, contratos con firma electrónica, permisos y facturación.",
-    },
-    detail: {
-      en: "Mervin AI creates estimates with AI assistance and a finished PDF, turns the approved estimate into a legal contract with electronic signature, and manages clients, property verification, permit advice, invoicing and payments.",
-      es: "Mervin AI crea estimados con asistencia de IA y un PDF terminado, convierte el estimado aprobado en un contrato legal con firma electrónica, y gestiona clientes, verificación de propiedad, asesoría de permisos, facturación y pagos.",
-    },
-    platforms: ["web"],
-    page: "/mervin-ai",
-    iconPath: "/products/mervin-ai/owl-icon.png",
-    shots: [],
-    links: [
-      { kind: "web", href: "https://app.owlfenc.com", label: openLabel, external: true },
-      { kind: "web", href: "https://mervin.chyrris.com", label: docsLabel, external: true },
-      { kind: "page", href: "/mervin-ai", label: detailsLabel, external: false },
     ],
   },
   {

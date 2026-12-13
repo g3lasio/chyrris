@@ -40,7 +40,6 @@ export const pageImporters: Record<string, PageImporter> = {
   "/leadprime": () => import("./pages/LeadPrime"),
   "/learning-tree": () => import("./pages/LearningTree"),
   "/licenseprime": () => import("./pages/LicensePrime"),
-  "/mervin-ai": () => import("./pages/MervinAI"),
   "/owl-fenc": () => import("./pages/OwlFenc"),
   "/groundpilot": () => import("./pages/GroundPilot"),
 };

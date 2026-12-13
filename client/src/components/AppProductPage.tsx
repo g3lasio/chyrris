@@ -13,8 +13,8 @@ import type { AppOverview } from "@/content/appDocs";
  * Presentación: hero con degradado azul-tinta, icono grande en marco y la
  * imagen principal real del producto; banda de cifras; cuerpo con panel de
  * puntos clave; galería en retícula uniforme; «para quién / qué significa» y
- * la historia como línea de tiempo sobria. Un producto sin capturas (Mervin
- * AI) muestra un panel de marca con su icono — nunca una galería vacía.
+ * la historia como línea de tiempo sobria. Un producto sin capturas muestra
+ * un panel de marca con su icono — nunca una galería vacía.
  */
 export function AppProductPage({
   path,

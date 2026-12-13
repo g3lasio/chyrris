@@ -77,11 +77,13 @@ await derive("caymus-tanks-logo.jpg", "caymus-tanks", [128, 256, 384], "contain"
 // ── Marca ───────────────────────────────────────────────────────────────────
 await derive("chyrris-logo-mark.png", "chyrris-mark", [32, 64, 128], "cover");
 
-// Lockup oficial (isotipo + "CHYRRIS TECHNOLOGIES"), recuperado del historial.
+// Lockup oficial (isotipo + "CHYRRIS TECHNOLOGIES") en PNG con transparencia,
+// entregado por el dueño (~/workspace/brand/chyrris). Es la variante para fondo
+// oscuro: wordmark cromado claro sobre transparente.
 // Se recorta al contenido para quitar el margen muerto del render original y se
 // emite a los anchos en que se muestra: 200px en el encabezado, 260px en el pie.
 {
-  const src = path.join(SRC, "chyrris-logo-official.jpg");
+  const src = path.join(SRC, "chyrris-logo-official.png");
   if (await bytes(src)) {
     const trimmed = await sharp(src).trim({ threshold: 18 }).toBuffer();
     for (const width of [200, 260, 400, 520]) {
@@ -98,7 +100,7 @@ await derive("chyrris-logo-mark.png", "chyrris-mark", [32, 64, 128], "cover");
       });
     }
   } else {
-    console.warn("optimize-images: falta chyrris-logo-official.jpg, se omite el lockup");
+    console.warn("optimize-images: falta chyrris-logo-official.png, se omite el lockup");
   }
 }
 
@@ -124,11 +126,18 @@ if (await bytes(markSource)) {
   // Imagen de Open Graph, 1200×630. Usa el lockup oficial de marca —el que
   // lleva el wordmark— en vez de un isotipo suelto sobre un fondo plano: es lo
   // que se ve al compartir el sitio y en las vistas previas de los buscadores
-  // con IA.
-  const lockupSource = path.join(SRC, "chyrris-logo-official.jpg");
+  // con IA. El lockup oficial es transparente (variante para fondo oscuro),
+  // así que se compone centrado sobre el color tinta del sitio (#0c0f14, el
+  // mismo de theme-color) sin alterar sus colores.
+  const lockupSource = path.join(SRC, "chyrris-logo-official.png");
   if (await bytes(lockupSource)) {
-    await sharp(lockupSource)
-      .resize(1200, 630, { fit: "cover", position: "centre" })
+    const lockup = await sharp(lockupSource)
+      .trim({ threshold: 18 })
+      .resize({ width: 780, withoutEnlargement: true })
+      .png()
+      .toBuffer();
+    await sharp({ create: { width: 1200, height: 630, channels: 4, background: "#0c0f14" } })
+      .composite([{ input: lockup, gravity: "center" }])
       .png({ compressionLevel: 9, palette: true, quality: 90 })
       .toFile(path.join(PUB, "og", "chyrris-og.png"));
   } else {
