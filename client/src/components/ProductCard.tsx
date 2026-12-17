@@ -154,7 +154,7 @@ export function ProductCard({ product }: { product: Product }) {
             className="mt-5 border-t border-line pt-5 text-xs font-medium text-text-faint"
             data-testid={`product-${product.key}-status`}
           >
-            {t.portfolio.noStoreLink}
+            {product.statusNote ? product.statusNote[locale] : t.portfolio.noStoreLink}
           </p>
         )}
       </div>

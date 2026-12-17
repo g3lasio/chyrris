@@ -46,6 +46,8 @@ export interface Product {
   links: ProductLink[];
   /** Ruta interna del sitio con la ficha del producto, si existe. */
   page?: string;
+  /** Estado propio cuando no hay enlaces (p. ej. «En construcción»); si falta, se usa el texto genérico de operación. */
+  statusNote?: Record<Locale, string>;
   /** Icono servido desde /public (para productos sin derivados en AppImage). */
   iconPath?: string;
   /** Capturas reales servidas desde /public, para la galería de la ficha. */
@@ -287,6 +289,7 @@ export const products: Product[] = [
     },
     platforms: [],
     links: [],
+    statusNote: { en: "In construction", es: "En construcción" },
   },
   {
     key: "caymus-tanks",
