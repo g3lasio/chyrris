@@ -130,23 +130,23 @@ const en: Copy = {
   },
   hero: {
     eyebrow: "Chyrris Technologies LLC · Fairfield, California",
-    title: "We build and operate AI software.",
-    lede: "Our principal product is LeadPrime, a business platform for contractors. Alongside it we run a portfolio of published applications and operating businesses.",
+    title: "The growth ecosystem for the Latino local business.",
+    lede: "Our principal product is LeadPrime, the first ARM — Agent Relationship Management — built for contractors and local businesses: its agents work the client relationship; the owner only closes. Around it, one ecosystem: platform, licensing, payments, documents and capital.",
     primaryCta: "Go to LeadPrime",
     secondaryCta: "About the company",
   },
   featured: {
     eyebrow: "Principal product",
     heading: "LeadPrime",
-    body: "A business platform and CRM built for contractors: leads, estimates, contracts, payments and client communication in one system.",
+    body: "LeadPrime is not a CRM. It is an ARM — Agent Relationship Management: its AI agents work the relationship — answering in under a minute, booking estimates, collecting payments, sending documents for signature and following up — while the owner only does what only he can do: close, sign and collect. Leads, estimates, contracts, payments and client communication in one system.",
     agentNote:
       "KEEN, the LeadPrime AI agent, works the pipeline alongside the team — following up, segmenting audiences and running campaigns.",
     cta: "Open leadprimecrm.chyrris.com",
   },
   portfolio: {
-    eyebrow: "Portfolio",
-    heading: "What we operate",
-    lede: "Every product listed here is published and in service. Nothing on this page is a plan.",
+    eyebrow: "Ecosystem",
+    heading: "The ecosystem",
+    lede: "Every product listed here is published and in service. One — Chyrris Pay — is in construction, and it is labeled as such.",
     operatedBy: "Operated by Chyrris Technologies LLC",
     platformsLabel: "Published on",
     noStoreLink: "In operation",
@@ -154,7 +154,7 @@ const en: Copy = {
   companySection: {
     eyebrow: "The company",
     heading: "Chyrris Technologies LLC",
-    lede: "A California limited liability company that owns and operates the products above. LeadPrime sells; Chyrris owns.",
+    lede: "A California limited liability company that owns and operates the ecosystem above: platform, licensing, payments, documents and capital for the Latino local business. LeadPrime sells; Chyrris owns.",
     facts: {
       legalNameLabel: "Legal name",
       registrationLabel: "Registration",
@@ -169,7 +169,8 @@ const en: Copy = {
     lede: "Chyrris Technologies LLC is the parent company of the products and businesses listed in the portfolio. This page exists so that anyone doing due diligence can confirm what the company is and how to reach it.",
     whatWeDoHeading: "What the company does",
     whatWeDo: [
-      "Builds and operates software with artificial intelligence. The principal product is LeadPrime, a business platform and CRM for contractors, sold and supported at leadprimecrm.chyrris.com.",
+      "Builds and operates software with artificial intelligence. The principal product is LeadPrime, an ARM (Agent Relationship Management) platform for contractors and local businesses — not a CRM: its agents work the client relationship, and the owner only closes. Sold and supported at leadprimecrm.chyrris.com.",
+      "Builds Chyrris Pay, its own payment platform, and operates Owl Funding, its capital arm for real-estate deals.",
       "Publishes and maintains a portfolio of applications on the web, the App Store and Google Play, including Tzotzil Bible, Caymus Tank Calculator and Pócima Salvaje.",
       "Processes subscription payments for its own products and works with referral partners.",
     ],
@@ -228,7 +229,7 @@ const en: Copy = {
     },
   },
   footer: {
-    tagline: "Builds and operates AI software.",
+    tagline: "The growth ecosystem for the Latino local business.",
     productsHeading: "Products",
     companyHeading: "Company",
     legalHeading: "Legal",
@@ -261,23 +262,23 @@ const es: Copy = {
   },
   hero: {
     eyebrow: "Chyrris Technologies LLC · Fairfield, California",
-    title: "Construimos y operamos software con inteligencia artificial.",
-    lede: "Nuestro producto principal es LeadPrime, una plataforma de negocio para contratistas. Junto a él operamos un portafolio de aplicaciones publicadas y negocios en marcha.",
+    title: "El ecosistema de crecimiento del negocio local latino.",
+    lede: "Nuestro producto principal es LeadPrime, el primer ARM — Agent Relationship Management — hecho para contratistas y negocios locales: sus agentes trabajan la relación con tus clientes; tú solo cierras. Alrededor, un solo ecosistema: plataforma, licencias, pagos, documentos y capital.",
     primaryCta: "Ir a LeadPrime",
     secondaryCta: "Sobre la compañía",
   },
   featured: {
     eyebrow: "Producto principal",
     heading: "LeadPrime",
-    body: "Una plataforma de negocio y CRM para contratistas: prospectos, estimados, contratos, pagos y comunicación con clientes en un solo sistema.",
+    body: "LeadPrime no es un CRM. Es un ARM — Agent Relationship Management: sus agentes de IA trabajan la relación — responden en menos de un minuto, agendan estimados, cobran, envían documentos a firma y dan seguimiento — mientras el dueño solo hace lo que solo él puede hacer: cerrar, firmar y cobrar. Prospectos, estimados, contratos, pagos y comunicación con clientes en un solo sistema.",
     agentNote:
       "KEEN, el agente de IA de LeadPrime, opera el pipeline junto al equipo: da seguimiento, segmenta audiencias y ejecuta campañas.",
     cta: "Abrir leadprimecrm.chyrris.com",
   },
   portfolio: {
-    eyebrow: "Portafolio",
-    heading: "Lo que operamos",
-    lede: "Cada producto de esta lista está publicado y en servicio. Nada en esta página es un plan.",
+    eyebrow: "Ecosistema",
+    heading: "El ecosistema",
+    lede: "Cada producto de esta lista está publicado y en servicio. Uno — Chyrris Pay — está en construcción, y así se marca.",
     operatedBy: "Operado por Chyrris Technologies LLC",
     platformsLabel: "Publicado en",
     noStoreLink: "En operación",
@@ -285,7 +286,7 @@ const es: Copy = {
   companySection: {
     eyebrow: "La compañía",
     heading: "Chyrris Technologies LLC",
-    lede: "Una compañía de responsabilidad limitada de California que posee y opera los productos de arriba. LeadPrime vende; Chyrris posee.",
+    lede: "Una compañía de responsabilidad limitada de California que posee y opera el ecosistema de arriba: plataforma, licencias, pagos, documentos y capital para el negocio local latino. LeadPrime vende; Chyrris posee.",
     facts: {
       legalNameLabel: "Razón social",
       registrationLabel: "Registro",
@@ -300,7 +301,8 @@ const es: Copy = {
     lede: "Chyrris Technologies LLC es la compañía madre de los productos y negocios del portafolio. Esta página existe para que cualquiera que haga due diligence pueda confirmar qué es la compañía y cómo contactarla.",
     whatWeDoHeading: "Qué hace la compañía",
     whatWeDo: [
-      "Construye y opera software con inteligencia artificial. El producto principal es LeadPrime, una plataforma de negocio y CRM para contratistas, que se vende y se atiende en leadprimecrm.chyrris.com.",
+      "Construye y opera software con inteligencia artificial. El producto principal es LeadPrime, una plataforma ARM (Agent Relationship Management) para contratistas y negocios locales — no un CRM: sus agentes trabajan la relación con el cliente, y el dueño solo cierra. Se vende y se atiende en leadprimecrm.chyrris.com.",
+      "Construye Chyrris Pay, su propia plataforma de pagos, y opera Owl Funding, su brazo de capital para deals de real estate.",
       "Publica y mantiene un portafolio de aplicaciones en web, App Store y Google Play, entre ellas Tzotzil Bible, Caymus Tank Calculator y Pócima Salvaje.",
       "Procesa pagos de suscripción de sus propios productos y trabaja con socios de referidos.",
     ],
@@ -359,7 +361,7 @@ const es: Copy = {
     },
   },
   footer: {
-    tagline: "Construye y opera software con inteligencia artificial.",
+    tagline: "El ecosistema de crecimiento del negocio local latino.",
     productsHeading: "Productos",
     companyHeading: "Compañía",
     legalHeading: "Legal",

@@ -115,7 +115,9 @@ export default function Home() {
                     [locale === "es" ? "Producto" : "Product", featuredProduct.name],
                     [
                       locale === "es" ? "Para" : "For",
-                      locale === "es" ? "Contratistas" : "Contractors",
+                      locale === "es"
+                        ? "Contratistas · Property mgmt · Inversionistas · Childcare"
+                        : "Contractors · Property mgmt · Investors · Childcare",
                     ],
                     [locale === "es" ? "Agente de IA" : "AI agent", "KEEN"],
                     [locale === "es" ? "Dónde" : "Where", "leadprimecrm.chyrris.com"],

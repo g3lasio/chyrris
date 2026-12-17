@@ -39,12 +39,12 @@ export const routes: RouteDef[] = [
     path: "/",
     priority: 1.0,
     title: {
-      en: `Chyrris Technologies LLC — AI software company behind LeadPrime`,
-      es: `Chyrris Technologies LLC — compañía de software con IA detrás de LeadPrime`,
+      en: `Chyrris Technologies LLC — the growth ecosystem behind LeadPrime`,
+      es: `Chyrris Technologies LLC — el ecosistema de crecimiento detrás de LeadPrime`,
     },
     description: {
-      en: "Chyrris Technologies LLC builds and operates AI software. Its principal product is LeadPrime, a business platform for contractors. Fairfield, California.",
-      es: "Chyrris Technologies LLC construye y opera software con inteligencia artificial. Su producto principal es LeadPrime, una plataforma de negocio para contratistas. Fairfield, California.",
+      en: "Chyrris Technologies LLC — the growth ecosystem for the Latino local business. Its principal product is LeadPrime, an ARM (Agent Relationship Management) platform for contractors. Fairfield, California.",
+      es: "Chyrris Technologies LLC — el ecosistema de crecimiento del negocio local latino. Su producto principal es LeadPrime, una plataforma ARM (Agent Relationship Management) para contratistas. Fairfield, California.",
     },
   },
   {
@@ -218,8 +218,8 @@ export const routes: RouteDef[] = [
     priority: 0.9,
     title: { en: `LeadPrime — ${titleSuffix}`, es: `LeadPrime — ${titleSuffix}` },
     description: {
-      en: "LeadPrime, the business platform and CRM built for contractors: leads, estimates, contracts, payments and client communication in one system, in English and Spanish.",
-      es: "LeadPrime, la plataforma de negocio y CRM hecha para contratistas: prospectos, estimados, contratos, pagos y comunicación con clientes en un solo sistema, en inglés y español.",
+      en: "LeadPrime, the first ARM — Agent Relationship Management — built for contractors: its agents work the relationship; the owner only closes. Leads, estimates, contracts, payments and client communication in one system, in English and Spanish.",
+      es: "LeadPrime, el primer ARM — Agent Relationship Management — hecho para contratistas: sus agentes trabajan la relación; tú solo cierras. Prospectos, estimados, contratos, pagos y comunicación con clientes en un solo sistema, en inglés y español.",
     },
   },
 

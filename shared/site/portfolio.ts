@@ -10,9 +10,14 @@
  * editar una sola línea (o definir una variable de entorno en el build) sin
  * tocar la interfaz.
  *
- * El portafolio real: 8 productos/negocios — 6 de software (LeadPrime, Tzotzil
- * Bible, Learning Tree, LicensePrime, Caymus Tank Calculator, Pócima Salvaje)
- * y 2 negocios en operación (Owl Fenc, GroundPilot).
+ * El portafolio real: 11 productos/negocios — el ecosistema (LeadPrime,
+ * LicensePrime, Learning Tree, LeadSign, Owl Funding, Chyrris Pay), 3 apps
+ * publicadas (Tzotzil Bible, Caymus Tank Calculator, Pócima Salvaje) y 2
+ * negocios en operación (Owl Fenc, GroundPilot).
+ *
+ * Excepción única, por orden del dueño (17-dic-2026): Chyrris Pay se lista
+ * marcado «en construcción» — sin fechas y sin prometer nada — porque forma
+ * parte del posicionamiento del ecosistema. Todo lo demás está en operación.
  */
 
 export type Locale = "en" | "es";
@@ -124,14 +129,14 @@ export const products: Product[] = [
     key: "leadprime",
     name: "LeadPrime",
     featured: true,
-    category: { en: "Principal product · Contractors", es: "Producto principal · Contratistas" },
+    category: { en: "Principal product · ARM for contractors", es: "Producto principal · ARM para contratistas" },
     summary: {
-      en: "The business platform and CRM built for contractors: leads, estimates, contracts, payments and client communication in one system — in English and Spanish.",
-      es: "La plataforma de negocio y CRM hecha para contratistas: prospectos, estimados, contratos, pagos y comunicación con clientes en un solo sistema — en inglés y español.",
+      en: "The first ARM — Agent Relationship Management — built for contractors: its agents work the relationship (leads, estimates, contracts, payments, follow-up); the owner only closes. In English and Spanish.",
+      es: "El primer ARM — Agent Relationship Management — hecho para contratistas: sus agentes trabajan la relación (prospectos, estimados, contratos, pagos, seguimiento); el dueño solo cierra. En inglés y español.",
     },
     detail: {
-      en: "LeadPrime runs the whole contracting business in one place: leads, estimates, contracts, payments and client communication. Its AI agent works the pipeline alongside the team — following up, segmenting audiences and running campaigns. Sold and supported at leadprimecrm.chyrris.com.",
-      es: "LeadPrime opera todo el negocio de contratación en un solo lugar: prospectos, estimados, contratos, pagos y comunicación con clientes. Su agente de IA trabaja el pipeline junto al equipo: seguimiento, segmentación de audiencias y campañas. Se vende y se atiende en leadprimecrm.chyrris.com.",
+      en: "LeadPrime is not a CRM: a CRM stores contacts and waits for the owner to work them. LeadPrime's AI agents work the relationship — answering in under a minute, booking estimates, collecting payments, sending documents for signature and following up — in one system, in English and Spanish. Sold and supported at leadprimecrm.chyrris.com.",
+      es: "LeadPrime no es un CRM: un CRM guarda contactos y espera a que el dueño los trabaje. Los agentes de IA de LeadPrime trabajan la relación — responden en menos de un minuto, agendan estimados, cobran, envían documentos a firma y dan seguimiento — en un solo sistema, en inglés y español. Se vende y se atiende en leadprimecrm.chyrris.com.",
     },
     platforms: ["web", "ios", "android"],
     page: "/leadprime",
@@ -233,6 +238,55 @@ export const products: Product[] = [
       },
       { kind: "page", href: "/licenseprime", label: detailsLabel, external: false },
     ],
+  },
+  {
+    key: "leadsign",
+    name: "LeadSign",
+    category: { en: "Documents · E-signature", es: "Documentos · Firma electrónica" },
+    summary: {
+      en: "Documents and electronic signature inside the ecosystem: contracts and legal documents sent, signed and sealed, with the signed copy and its record kept on file.",
+      es: "Documentos y firma electrónica dentro del ecosistema: contratos y documentos legales que se envían, se firman y quedan sellados, con la copia firmada y su registro en el expediente.",
+    },
+    detail: {
+      en: "LeadSign is the signature layer of LeadPrime: the Legal Suite's documents flow into electronic signature, and every signed document is archived with its evidence. It is the same engine behind the ACH closing authorizations of the Sistema de Cierre.",
+      es: "LeadSign es la capa de firma de LeadPrime: los documentos de la Legal Suite fluyen a la firma electrónica, y cada documento firmado se archiva con su evidencia. Es el mismo motor detrás de las autorizaciones ACH del Sistema de Cierre.",
+    },
+    platforms: ["web"],
+    links: [
+      { kind: "web", href: "https://leadprime.chyrris.com", label: openLabel, external: true },
+    ],
+  },
+  {
+    key: "owl-funding",
+    name: "Owl Funding",
+    category: { en: "Capital · Real-estate funding", es: "Capital · Fondeo de real estate" },
+    summary: {
+      en: "The capital arm of the ecosystem: funding for real-estate deals, operated by Owl Funding LLC with RCN Capital as its permanent lending partner.",
+      es: "El brazo de capital del ecosistema: fondeo para deals de real estate, operado por Owl Funding LLC con RCN Capital como su socio permanente de fondeo.",
+    },
+    detail: {
+      en: "Owl Funding LLC works the capital side of the ecosystem: it structures and funds real-estate deals for investors, with RCN Capital as permanent lending partner and its broker portal operated end to end by Chyrris.",
+      es: "Owl Funding LLC trabaja el lado del capital del ecosistema: estructura y fondea deals de real estate para inversionistas, con RCN Capital como socio permanente de fondeo y su portal de broker operado de punta a punta por Chyrris.",
+    },
+    platforms: ["web"],
+    links: [
+      { kind: "web", href: "https://funding.chyrris.com", label: visitLabel, external: true },
+    ],
+  },
+  {
+    key: "chyrris-pay",
+    name: "Chyrris Pay",
+    category: { en: "Payments · In construction", es: "Pagos · En construcción" },
+    summary: {
+      en: "Our own payment platform, now in construction: payment processing designed for the local business and the contractors who serve it — our own code in front, a sponsoring bank behind.",
+      es: "Nuestra propia plataforma de pagos, hoy en construcción: procesamiento pensado para el negocio local y los contratistas que lo atienden — código propio al frente, un banco patrocinador detrás.",
+    },
+    detail: {
+      en: "Chyrris Pay is being built in stages, each one documented: our own platform in front of a sponsoring bank, so the local business processes payments without depending on a third party's contract. It is in construction; no launch date is promised.",
+      es: "Chyrris Pay se construye por etapas, cada una documentada: plataforma propia al frente de un banco patrocinador, para que el negocio local procese pagos sin depender del contrato de un tercero. Está en construcción; no se promete fecha de lanzamiento.",
+    },
+    platforms: [],
+    links: [],
   },
   {
     key: "caymus-tanks",
