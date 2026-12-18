@@ -116,7 +116,7 @@ export default function Home() {
                     [
                       locale === "es" ? "Para" : "For",
                       locale === "es"
-                        ? "Contratistas · Property mgmt · Inversionistas · Childcare"
+                        ? "Contratistas · Administración de propiedades · Inversionistas · Childcare"
                         : "Contractors · Property mgmt · Investors · Childcare",
                     ],
                     [locale === "es" ? "Agente de IA" : "AI agent", "KEEN"],
@@ -176,11 +176,18 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {otherProducts.map((product, i) => (
-              <Reveal key={product.key} delay={i * 45} className="h-full min-w-0">
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
+            {/* Owl Fenc y GroundPilot NO van en esta parrilla: tienen su
+                propia sección («Negocios en operación») más abajo. Antes
+                salían en las dos y la home mostraba 12 tarjetas para 10
+                productos, con un hueco oscuro entre las repetidas
+                (caminata de escritorio, 18-dic-2026). */}
+            {otherProducts
+              .filter((p) => p.key !== "owl-fenc" && p.key !== "groundpilot")
+              .map((product, i) => (
+                <Reveal key={product.key} delay={i * 45} className="h-full min-w-0">
+                  <ProductCard product={product} />
+                </Reveal>
+              ))}
           </div>
         </div>
       </section>
